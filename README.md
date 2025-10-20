@@ -181,6 +181,12 @@ const signature = generateSignature(params);
 ```
 cursor-server-vercel/
 ├── 📁 components/admin/     # 管理后台组件
+├── 📁 docs/                 # 📚 完整文档目录
+│   ├── README.md            # 文档索引
+│   ├── API_DOCUMENTATION.md # API完整文档
+│   ├── LIBRARY_FUNCTIONS.md # 函数库文档
+│   ├── COMPONENTS_DOCUMENTATION.md # 组件文档
+│   └── QUICK_REFERENCE.md   # 快速参考指南
 ├── 📁 lib/                  # 核心业务逻辑
 ├── 📁 pages/api/            # API端点
 ├── 📁 public/               # 静态资源
@@ -190,6 +196,17 @@ cursor-server-vercel/
 ├── 📄 next.config.js        # Next.js配置
 └── 📄 README.md             # 项目文档
 ```
+
+## 📚 **完整文档**
+
+### **📖 查看完整文档**
+本项目提供了详尽的文档，涵盖所有API、函数和组件：
+
+- **[📚 文档中心](./docs/README.md)** - 文档总索引和快速开始
+- **[🔌 API文档](./docs/API_DOCUMENTATION.md)** - 完整的API端点参考，包含示例
+- **[⚙️ 函数库文档](./docs/LIBRARY_FUNCTIONS.md)** - 所有工具函数和类的详细说明
+- **[🎨 组件文档](./docs/COMPONENTS_DOCUMENTATION.md)** - React组件使用指南
+- **[⚡ 快速参考](./docs/QUICK_REFERENCE.md)** - 常用代码片段和操作
 
 ## 🔍 **核心文件说明**
 
