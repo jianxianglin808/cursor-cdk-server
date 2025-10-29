@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cursor Infinity - 管理后台</title>
+    <link rel="stylesheet" href="admin.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- 登录页面 -->
+    <div id="loginPage" class="login-container">
+        <div class="card login-card">
+            <div class="card-header text-center bg-primary text-white">
+                <h4><i class="fas fa-shield-alt"></i> Cursor Infinity 管理后台</h4>
+            </div>
+            <div class="card-body">
+                <form id="loginForm">
+                    <div class="mb-3">
+                        <label for="password" class="form-label">管理员密码</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                            <input type="password" class="form-control" id="password" placeholder="请输入管理员密码" required>
+                        </div>
+                    </div>
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-sign-in-alt"></i> 登录
+                        </button>
+                    </div>
+                </form>
+                <div id="loginError" class="alert alert-danger mt-3" style="display: none;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 管理主页面 -->
+    <div id="adminPage" class="admin-container" style="display: none;">
+        <!-- 导航栏 -->
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="#">
+                    <i class="fas fa-cogs"></i> Cursor Infinity 管理后台
+                </a>
+                <div class="navbar-nav ms-auto">
+                    <a class="nav-link" href="#" id="logoutBtn">
+                        <i class="fas fa-sign-out-alt"></i> 退出登录
+                    </a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- 主要内容 -->
+        <div class="container-fluid mt-4">
+            <div class="row">
+                <!-- 左侧菜单 -->
+                <div class="col-md-3">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5><i class="fas fa-list"></i> 功能菜单</h5>
+                        </div>
+                        <div class="list-group list-group-flush">
+                            <a href="#" class="list-group-item list-group-item-action active" data-section="generate">
+                                <i class="fas fa-plus-circle"></i> 生成CDK
+                            </a>
+                            <a href="#" class="list-group-item list-group-item-action" data-section="manage">
+                                <i class="fas fa-table"></i> 管理CDK
+                            </a>
+                            <a href="#" class="list-group-item list-group-item-action" data-section="export">
+                                <i class="fas fa-download"></i> 导出CDK
+                            </a>
+                            <a href="#" class="list-group-item list-group-item-action" data-section="ad">
+                                <i class="fas fa-bullhorn"></i> 广告内容
+                            </a>
+                            <a href="#" class="list-group-item list-group-item-action" data-section="stats">
+                                <i class="fas fa-chart-bar"></i> 统计信息
+                            </a>
+                            <a href="#" class="list-group-item list-group-item-action" data-section="accountPool">
+                                <i class="fas fa-users"></i> 账号池
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 右侧内容区 -->
+                <div class="col-md-9">
+                    <!-- 生成CDK页面 -->
+                    <div id="generateSection" class="content-section">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5><i class="fas fa-plus-circle"></i> 生成CDK</h5>
+                            </div>
+                            <div class="card-body">
+                                <form id="generateForm">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="mb-3">
+                                                <label for="cdkType" class="form-label">CDK类型</label>
+                                                <select class="form-select" id="cdkType" required>
+                                                    <option value="">选择CDK类型</option>
+                                                    <option value="DAYPRO">DAYPRO - 1天Pro版 (5账号, 500积分, 免魔法)</option>
+                                                    <option value="WEEKPRO">WEEKPRO - 7天Pro版 (35账号, 3500积分, 免魔法)</option>
+                                                    <option value="MONTHPRO">MONTHPRO - 30天Pro版 (150账号, 15000积分, 免魔法+MAX)</option>
+                                                    <option value="QUARTERPRO">QUARTERPRO - 90天Pro版 (450账号, 45000积分, 免魔法+MAX)</option>
+                                                    <option value="DAY">DAY - 1天普通版 (5账号, 500积分)</option>
+                                                    <option value="WEEK">WEEK - 7天普通版 (35账号, 3500积分)</option>
+                                                    <option value="MONTH">MONTH - 30天普通版 (150账号, 15000积分, MAX)</option>
+                                                    <option value="QUARTER">QUARTER - 90天普通版 (450账号, 45000积分, MAX)</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="mb-3">
+                                                <label for="quantity" class="form-label">生成数量</label>
+                                                <input type="number" class="form-control" id="quantity" min="1" max="1000" value="1" required>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="batchName" class="form-label">批次名称（可选）</label>
+                                        <input type="text" class="form-control" id="batchName" placeholder="例如：测试批次-20241003">
+                                    </div>
+                                    <div class="d-grid">
+                                        <button type="submit" class="btn btn-success">
+                                            <i class="fas fa-magic"></i> 生成CDK
+                                        </button>
+                                    </div>
+                                </form>
+                                <div id="generateResult" class="mt-3" style="display: none;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 管理CDK页面 -->
+                    <div id="manageSection" class="content-section" style="display: none;">
+                        <div class="card">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <h5><i class="fas fa-table"></i> CDK管理</h5>
+                                <button class="btn btn-outline-primary btn-sm" id="refreshCdkList">
+                                    <i class="fas fa-sync-alt"></i> 刷新
+                                </button>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-striped" id="cdkTable">
+                                        <thead>
+                                            <tr>
+                                                <th>CDK码</th>
+                                                <th>类型</th>
+                                                <th>状态</th>
+                                                <th>创建时间</th>
+                                                <th>批次</th>
+                                                <th>操作</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="cdkTableBody">
+                                            <tr>
+                                                <td colspan="6" class="text-center">
+                                                    <i class="fas fa-spinner fa-spin"></i> 加载中...
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <nav id="pagination" class="mt-3"></nav>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 导出CDK页面 -->
+                    <div id="exportSection" class="content-section" style="display: none;">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5><i class="fas fa-download"></i> 导出CDK</h5>
+                            </div>
+                            <div class="card-body">
+                                <form id="exportForm">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="mb-3">
+                                                <label for="exportType" class="form-label">CDK类型</label>
+                                                <select class="form-select" id="exportType">
+                                                    <option value="">全部类型</option>
+                                                    <option value="DAYPRO">DAYPRO</option>
+                                                    <option value="WEEKPRO">WEEKPRO</option>
+                                                    <option value="MONTHPRO">MONTHPRO</option>
+                                                    <option value="QUARTERPRO">QUARTERPRO</option>
+                                                    <option value="DAY">DAY</option>
+                                                    <option value="WEEK">WEEK</option>
+                                                    <option value="MONTH">MONTH</option>
+                                                    <option value="QUARTER">QUARTER</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="mb-3">
+                                                <label for="exportStatus" class="form-label">CDK状态</label>
+                                                <select class="form-select" id="exportStatus">
+                                                    <option value="">全部状态</option>
+                                                    <option value="unused">未使用</option>
+                                                    <option value="used">已使用</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="exportBatch" class="form-label">批次名称</label>
+                                        <input type="text" class="form-control" id="exportBatch" placeholder="留空表示全部批次">
+                                    </div>
+                                    <div class="d-grid">
+                                        <button type="submit" class="btn btn-primary">
+                                            <i class="fas fa-file-download"></i> 导出为TXT文件
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 广告内容编辑页面 -->
+                    <div id="adSection" class="content-section" style="display: none;">
+                        <div class="card">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <h5 class="mb-0"><i class="fas fa-bullhorn"></i> 广告内容编辑</h5>
+                                <div class="btn-group" role="group">
+                                    <button type="button" class="btn btn-sm btn-outline-primary active" id="simpleEditorBtn">
+                                        <i class="fas fa-magic"></i> 简单模式
+                                    </button>
+                                    <button type="button" class="btn btn-sm btn-outline-secondary" id="advancedEditorBtn">
+                                        <i class="fas fa-code"></i> 代码模式
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="alert alert-info">
+                                    <i class="fas fa-info-circle"></i> 
+                                    <strong>简单模式</strong>：无需懂代码，填写表单即可！ | <strong>代码模式</strong>：适合高级用户自定义HTML
+                                </div>
+
+                                <!-- 简单模式编辑器 -->
+                                <div id="simpleEditor">
+                                    <div class="card mb-3 border-primary">
+                                        <div class="card-header bg-primary text-white">
+                                            <h6 class="mb-0"><i class="fas fa-edit"></i> 📝 可视化编辑器（无需懂代码）</h6>
+                                        </div>
+                                        <div class="card-body">
+                                            <!-- 段落列表 -->
+                                            <div id="paragraphsList"></div>
+                                            
+                                            <!-- 添加段落按钮 -->
+                                            <div class="text-center mt-3">
+                                                <button type="button" class="btn btn-success" onclick="adminPanel.addParagraph()">
+                                                    <i class="fas fa-plus"></i> 添加新段落
+                                                </button>
+                                            </div>
+
+                                            <!-- 常用链接设置 -->
+                                            <div class="card mt-4 bg-light">
+                                                <div class="card-body">
+                                                    <h6 class="card-title"><i class="fas fa-link"></i> 常用链接设置</h6>
+                                                    <div class="row">
+                                                        <div class="col-md-6 mb-2">
+                                                            <label class="form-label small">购买链接地址</label>
+                                                            <input type="text" class="form-control form-control-sm" id="globalBuyUrl" 
+                                                                   placeholder="https://pay.ldxp.cn/shop/HS67LQ6L">
+                                                        </div>
+                                                        <div class="col-md-6 mb-2">
+                                                            <label class="form-label small">下载链接地址</label>
+                                                            <input type="text" class="form-control form-control-sm" id="globalDownloadUrl" 
+                                                                   placeholder="https://wwhc.lanzoue.com/b013908sab">
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <!-- 操作按钮 -->
+                                            <div class="mt-4">
+                                                <button type="button" class="btn btn-primary" onclick="adminPanel.generateAndSave()">
+                                                    <i class="fas fa-save"></i> 保存内容
+                                                </button>
+                                                <button type="button" class="btn btn-secondary" onclick="adminPanel.previewSimple()">
+                                                    <i class="fas fa-eye"></i> 预览效果
+                                                </button>
+                                                <button type="button" class="btn btn-outline-warning" onclick="adminPanel.loadTemplate()">
+                                                    <i class="fas fa-file-import"></i> 加载默认模板
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- 代码模式编辑器（原来的） -->
+                                <div id="advancedEditor" style="display: none;">
+                                    <!-- 快捷链接编辑工具 -->
+                                    <div class="card mb-3">
+                                    <div class="card-header bg-light">
+                                        <h6 class="mb-0"><i class="fas fa-link"></i> 快捷链接工具</h6>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col-md-4">
+                                                <div class="mb-2">
+                                                    <label class="form-label small">购买链接</label>
+                                                    <input type="text" class="form-control form-control-sm" id="buyUrl" placeholder="https://...">
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="mb-2">
+                                                    <label class="form-label small">下载链接</label>
+                                                    <input type="text" class="form-control form-control-sm" id="downloadUrl" placeholder="https://...">
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="mb-2">
+                                                    <label class="form-label small">其他链接</label>
+                                                    <input type="text" class="form-control form-control-sm" id="customUrl" placeholder="https://...">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-4">
+                                                <input type="text" class="form-control form-control-sm mb-2" id="buyText" placeholder="链接文字" value="立即购买">
+                                                <button type="button" class="btn btn-sm btn-outline-primary w-100" onclick="adminPanel.insertLink('buy')">
+                                                    <i class="fas fa-plus"></i> 插入购买链接
+                                                </button>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <input type="text" class="form-control form-control-sm mb-2" id="downloadText" placeholder="链接文字" value="下载插件">
+                                                <button type="button" class="btn btn-sm btn-outline-success w-100" onclick="adminPanel.insertLink('download')">
+                                                    <i class="fas fa-plus"></i> 插入下载链接
+                                                </button>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <input type="text" class="form-control form-control-sm mb-2" id="customText" placeholder="链接文字">
+                                                <button type="button" class="btn btn-sm btn-outline-info w-100" onclick="adminPanel.insertLink('custom')">
+                                                    <i class="fas fa-plus"></i> 插入自定义链接
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <form id="adForm">
+                                    <div class="mb-3">
+                                        <label for="adContent" class="form-label">广告内容（HTML格式）</label>
+                                        <textarea class="form-control font-monospace" id="adContent" rows="15" required></textarea>
+                                        <small class="form-text text-muted">
+                                            支持HTML标签：&lt;p&gt;、&lt;br&gt;、&lt;a href=""&gt;、&lt;strong&gt; 等<br>
+                                            示例链接：&lt;a href="https://example.com" target="_blank"&gt;点击这里&lt;/a&gt;
+                                        </small>
+                                    </div>
+                                    <div class="mb-3">
+                                        <button type="submit" class="btn btn-primary">
+                                            <i class="fas fa-save"></i> 保存内容
+                                        </button>
+                                        <button type="button" class="btn btn-secondary" id="previewAdBtn">
+                                            <i class="fas fa-eye"></i> 预览效果
+                                        </button>
+                                        <button type="button" class="btn btn-outline-secondary" id="clearAdBtn">
+                                            <i class="fas fa-eraser"></i> 清空内容
+                                        </button>
+                                    </div>
+                                </form>
+                                <div id="advancedPreview" class="mt-4" style="display: none;">
+                                    <h6>预览效果：</h6>
+                                    <div class="border p-3 bg-light" id="advancedPreviewContent"></div>
+                                    <small class="text-muted">💡 提示：点击预览中的链接可以测试链接是否正常工作</small>
+                                </div>
+                                </div>
+
+                                <!-- 通用预览区域 -->
+                                <div id="adPreview" class="mt-4" style="display: none;">
+                                    <div class="card">
+                                        <div class="card-header bg-success text-white">
+                                            <h6 class="mb-0"><i class="fas fa-eye"></i> 预览效果</h6>
+                                        </div>
+                                        <div class="card-body">
+                                            <div id="adPreviewContent" class="p-3 border bg-light"></div>
+                                            <small class="text-muted mt-2 d-block">💡 提示：点击预览中的链接可以测试是否正常工作</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 统计信息页面 -->
+                    <div id="statsSection" class="content-section" style="display: none;">
+                        <div class="row">
+                            <div class="col-md-3">
+                                <div class="card text-white bg-primary">
+                                    <div class="card-header">总CDK数量</div>
+                                    <div class="card-body">
+                                        <h4 class="card-title" id="totalCdks">-</h4>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="card text-white bg-success">
+                                    <div class="card-header">未使用CDK</div>
+                                    <div class="card-body">
+                                        <h4 class="card-title" id="unusedCdks">-</h4>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="card text-white bg-warning">
+                                    <div class="card-header">已使用CDK</div>
+                                    <div class="card-body">
+                                        <h4 class="card-title" id="usedCdks">-</h4>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="card text-white bg-info">
+                                    <div class="card-header">今日生成</div>
+                                    <div class="card-body">
+                                        <h4 class="card-title" id="todayGenerated">-</h4>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mt-4">
+                            <div class="col-12">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h5>CDK类型分布</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <canvas id="cdkTypeChart" width="400" height="200"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 账号池管理页面 -->
+                    <div id="accountPoolSection" class="content-section" style="display: none;">
+                        <div class="card">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <h5 class="mb-0"><i class="fas fa-users"></i> 账号池管理</h5>
+                                <div>
+                                    <button class="btn btn-sm btn-success" onclick="accountPoolManager.addAccount()">
+                                        <i class="fas fa-plus"></i> 添加账号
+                                    </button>
+                                    <button class="btn btn-sm btn-warning" onclick="document.getElementById('importJsonFile').click()">
+                                        <i class="fas fa-file-import"></i> 导入JSON
+                                    </button>
+                                    <input type="file" id="importJsonFile" accept=".json" style="display: none;" onchange="accountPoolManager.importJson(event)">
+                                    <button class="btn btn-sm btn-secondary" onclick="accountPoolManager.exportJson()">
+                                        <i class="fas fa-file-export"></i> 导出JSON
+                                    </button>
+                                    <button class="btn btn-sm btn-primary" onclick="accountPoolManager.saveAccounts()">
+                                        <i class="fas fa-save"></i> 保存
+                                    </button>
+                                    <button class="btn btn-sm btn-info" onclick="accountPoolManager.loadAccounts()">
+                                        <i class="fas fa-sync"></i> 刷新
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <!-- 统计信息 -->
+                                <div class="mb-3">
+                                    <span class="badge bg-primary">总账号数: <span id="totalAccounts">0</span></span>
+                                    <span class="badge bg-success ms-2">已注册: <span id="registeredAccounts">0</span></span>
+                                    <span class="badge bg-warning ms-2">未注册: <span id="unregisteredAccounts">0</span></span>
+                                </div>
+
+                                <!-- 账号选择和刷新工具栏 -->
+                                <div class="card mb-3 bg-light">
+                                    <div class="card-body py-2">
+                                        <div class="d-flex justify-content-between align-items-center flex-wrap">
+                                            <div class="d-flex align-items-center flex-wrap gap-2">
+                                                <!-- 全选 -->
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="checkbox" id="selectAllAccounts" 
+                                                           onchange="accountPoolManager.toggleAllAccounts(this.checked)">
+                                                    <label class="form-check-label" for="selectAllAccounts">
+                                                        <strong>全选</strong>
+                                                    </label>
+                                                </div>
+                                                
+                                                <!-- 选择计数 -->
+                                                <span id="selectionCount" class="badge bg-info d-none">已选择 0 个账号</span>
+                                                
+                                                <!-- 排序按钮组 -->
+                                                <div class="btn-group btn-group-sm ms-3" role="group">
+                                                    <button type="button" class="btn btn-outline-secondary dropdown-toggle" 
+                                                            data-bs-toggle="dropdown" aria-expanded="false">
+                                                        <i class="fas fa-sort"></i> 排序
+                                                    </button>
+                                                    <ul class="dropdown-menu">
+                                                        <li><a class="dropdown-item" href="#" onclick="accountPoolManager.sortAccounts('type'); return false;">
+                                                            <i class="fas fa-star"></i> 按会员类型
+                                                        </a></li>
+                                                        <li><a class="dropdown-item" href="#" onclick="accountPoolManager.sortAccounts('trial'); return false;">
+                                                            <i class="fas fa-calendar"></i> 按试用时间
+                                                        </a></li>
+                                                        <li><a class="dropdown-item" href="#" onclick="accountPoolManager.sortAccounts('usage'); return false;">
+                                                            <i class="fas fa-chart-bar"></i> 按总使用量
+                                                        </a></li>
+                                                        <li><a class="dropdown-item" href="#" onclick="accountPoolManager.sortAccounts('gpt4'); return false;">
+                                                            <i class="fas fa-robot"></i> 按GPT-4使用量
+                                                        </a></li>
+                                                        <li><a class="dropdown-item" href="#" onclick="accountPoolManager.sortAccounts('claude'); return false;">
+                                                            <i class="fas fa-brain"></i> 按Claude使用量
+                                                        </a></li>
+                                                        <li><hr class="dropdown-divider"></li>
+                                                        <li><a class="dropdown-item" href="#" onclick="accountPoolManager.sortAccounts('default'); return false;">
+                                                            <i class="fas fa-undo"></i> 默认排序
+                                                        </a></li>
+                                                    </ul>
+                                                </div>
+                                                
+                                                <!-- 筛选按钮组 -->
+                                                <div class="btn-group btn-group-sm" role="group">
+                                                    <button type="button" class="btn btn-outline-secondary dropdown-toggle" 
+                                                            data-bs-toggle="dropdown" aria-expanded="false">
+                                                        <i class="fas fa-filter"></i> 筛选
+                                                    </button>
+                                                    <ul class="dropdown-menu">
+                                                        <li><a class="dropdown-item" href="#" onclick="accountPoolManager.filterAccounts('all'); return false;">
+                                                            <i class="fas fa-list"></i> 全部显示
+                                                        </a></li>
+                                                        <li><hr class="dropdown-divider"></li>
+                                                        <li><h6 class="dropdown-header">按会员类型</h6></li>
+                                                        <li><a class="dropdown-item" href="#" onclick="accountPoolManager.filterAccounts('pro'); return false;">
+                                                            <i class="fas fa-crown text-success"></i> Pro会员
+                                                        </a></li>
+                                                        <li><a class="dropdown-item" href="#" onclick="accountPoolManager.filterAccounts('trial'); return false;">
+                                                            <i class="fas fa-hourglass-half text-info"></i> 试用中
+                                                        </a></li>
+                                                        <li><a class="dropdown-item" href="#" onclick="accountPoolManager.filterAccounts('free'); return false;">
+                                                            <i class="fas fa-user text-secondary"></i> 免费版
+                                                        </a></li>
+                                                        <li><hr class="dropdown-divider"></li>
+                                                        <li><h6 class="dropdown-header">按使用情况</h6></li>
+                                                        <li><a class="dropdown-item" href="#" onclick="accountPoolManager.filterAccounts('unused'); return false;">
+                                                            <i class="fas fa-battery-empty text-warning"></i> 未使用
+                                                        </a></li>
+                                                        <li><a class="dropdown-item" href="#" onclick="accountPoolManager.filterAccounts('used'); return false;">
+                                                            <i class="fas fa-battery-half text-primary"></i> 已使用
+                                                        </a></li>
+                                                        <li><hr class="dropdown-divider"></li>
+                                                        <li><h6 class="dropdown-header">按刷新状态</h6></li>
+                                                        <li><a class="dropdown-item" href="#" onclick="accountPoolManager.filterAccounts('refresh_failed'); return false;">
+                                                            <i class="fas fa-exclamation-triangle text-danger"></i> 刷新失败
+                                                        </a></li>
+                                                        <li><a class="dropdown-item" href="#" onclick="accountPoolManager.filterAccounts('refresh_success'); return false;">
+                                                            <i class="fas fa-check-circle text-success"></i> 刷新成功
+                                                        </a></li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="mt-2 mt-md-0">
+                                                <button class="btn btn-primary btn-sm me-2" id="refreshSelectedBtn" 
+                                                        onclick="accountPoolManager.refreshSelectedAccounts()" disabled>
+                                                    <i class="fas fa-sync-alt"></i> 刷新选中账号
+                                                </button>
+                                                <button class="btn btn-warning btn-sm me-2" id="refreshTokenBtn" 
+                                                        onclick="accountPoolManager.refreshTokens()">
+                                                    <i class="fas fa-key"></i> 刷新Token
+                                                </button>
+                                                <button class="btn btn-danger btn-sm" id="batchDeleteBtn" 
+                                                        onclick="accountPoolManager.batchDeleteFiltered()" 
+                                                        title="删除选中的账号或当前筛选结果">
+                                                    <i class="fas fa-trash-alt"></i> 批量删除
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- 账号列表 -->
+                                <div id="accountsList" class="border rounded p-3" style="max-height: 600px; overflow-y: auto;">
+                                    <div class="text-center text-muted">
+                                        <i class="fas fa-spinner fa-spin"></i> 加载中...
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 模态框 -->
+    <div class="modal fade" id="confirmModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">确认操作</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="confirmModalBody">
+                    确定要执行此操作吗？
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+                    <button type="button" class="btn btn-danger" id="confirmModalBtn">确定</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>

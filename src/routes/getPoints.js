@@ -1,0 +1,170 @@
+// src/routes/getPoints.js - 积分查询端点路由
+// 严格按照架构文件.md和api_get_points拦截数据标准实现
+
+const express = require('express');
+const router = express.Router();
+
+// 导入核心引擎
+const CDKEngine = require('../engines/cdkEngine');
+const PointsEngine = require('../engines/pointsEngine');
+
+// 导入数据库连接
+const { mysqlPool, redis } = require('../config/database');
+
+// 创建引擎实例
+const cdkEngine = new CDKEngine();
+const pointsEngine = new PointsEngine(mysqlPool, redis);
+
+/**
+ * 积分查询端点处理器
+ * 端点: POST /api/get_points
+ * 协议: HTTPS
+ * 参数: cdk, device_code, timestamp, sign (4参数签名)
+ */
+router.post('/', async (req, res) => {
+  const startTime = Date.now();
+  
+  try {
+    // 1. 参数验证
+    const { cdk, device_code, timestamp } = req.body;
+    
+    if (!cdk || !device_code || !timestamp) {
+      return res.status(400).json({
+        success: false,
+        error: 'Missing required parameters',
+        required: ['cdk', 'device_code', 'timestamp', 'sign']
+      });
+    }
+
+    // 2. CDK格式验证
+    const cdkValidation = cdkEngine.validateCDK(cdk);
+    if (!cdkValidation.valid) {
+      return res.status(400).json({
+        success: false,
+        error: 'Invalid CDK format',
+        errors: cdkValidation.errors
+      });
+    }
+
+    // 3. 查询用户是否存在
+    const userQuery = `SELECT id, points FROM users WHERE cdk = ?`;
+    const [userRows] = await mysqlPool.execute(userQuery, [cdk]);
+    
+    if (userRows.length === 0) {
+      return res.status(404).json({
+        success: false,
+        error: 'CDK not activated',
+        message: '请先激活CDK后再查询积分',
+        cdk: cdk
+      });
+    }
+
+    const user = userRows[0];
+
+    // 4. 获取积分信息（使用PointsEngine）
+    const pointsInfo = await pointsEngine.getPointsBalance(cdk);
+    
+    if (!pointsInfo) {
+      return res.status(500).json({
+        success: false,
+        error: 'Failed to get points balance',
+        cdk: cdk
+      });
+    }
+
+    // 5. 构造积分响应数据（严格匹配api_get_points拦截数据格式）
+    // 注意：nonce和timestamp由encryptionHandler统一生成并自动添加
+    const pointsResponseData = {
+      points: pointsInfo.currentPoints
+    };
+
+    // 6. 记录访问日志
+    const logQuery = `
+      INSERT INTO access_logs (endpoint, user_id, device_code, ip_address, request_params, response_code, response_time_ms)
+      VALUES (?, ?, ?, ?, ?, ?, ?)
+    `;
+    
+    const logParams = JSON.stringify({
+      cdk: cdk,
+      device_code: device_code,
+      timestamp: timestamp,
+      points_returned: pointsInfo.currentPoints
+    });
+
+    try {
+      await mysqlPool.execute(logQuery, [
+        'get_points',
+        user.id,
+        device_code,
+        req.ip,
+        logParams,
+        200,
+        Date.now() - startTime
+      ]);
+    } catch (logError) {
+      console.error('Failed to log access:', logError);
+    }
+
+    // 7. 返回AES加密响应（严格匹配架构文件.md要求）
+    if (res.encryptResponse) {
+      // 测试环境使用Mock加密
+      return res.json(res.encryptResponse(pointsResponseData));
+    } else {
+      // 生产环境由encryptionHandler中间件自动处理
+      return res.json(pointsResponseData);
+    }
+
+  } catch (error) {
+    console.error('Get points endpoint error:', error);
+    
+    // 记录错误日志
+    const errorLogQuery = `
+      INSERT INTO access_logs (endpoint, user_id, device_code, ip_address, request_params, response_code, response_time_ms)
+      VALUES (?, ?, ?, ?, ?, ?, ?)
+    `;
+    
+    const errorParams = JSON.stringify({
+      cdk: req.body.cdk,
+      error: error.message,
+      timestamp: Date.now()
+    });
+
+    try {
+      await mysqlPool.execute(errorLogQuery, [
+        'get_points',
+        null,
+        req.body.device_code,
+        req.ip,
+        errorParams,
+        500,
+        Date.now() - startTime
+      ]);
+    } catch (logError) {
+      console.error('Failed to log error:', logError);
+    }
+
+    res.status(500).json({
+      success: false,
+      error: 'Failed to get points',
+      message: error.message,
+      timestamp: Date.now()
+    });
+  }
+});
+
+// 健康检查端点
+router.get('/health', (req, res) => {
+  res.json({
+    endpoint: 'get_points',
+    status: 'healthy',
+    protocol: 'HTTPS',
+    method: 'POST',
+    params: 4,
+    signature: 'HMAC-SHA256',
+    encryption: 'AES-256-CBC',
+    description: '积分余额查询接口',
+    timestamp: Date.now()
+  });
+});
+
+module.exports = router;

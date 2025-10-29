@@ -1,0 +1,296 @@
+[
+  {
+    "email": "vglk51682@ddyzt.icu",
+    "password": "bF7&68xTToA6",
+    "auth_info": {
+      "cursorAuth/cachedSignUpType": "Auth_0",
+      "cursorAuth/cachedEmail": "vglk51682@ddyzt.icu",
+      "cursorAuth/accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhdXRoMHx1c2VyXzAxSzg0V0YxUDFZOVhKSzE3TkpUQ1o4MzdLIiwidGltZSI6IjE3NjExMDA3MDQiLCJyYW5kb21uZXNzIjoiNGI0OWMxYzYtYmUwNS00NjI5IiwiZXhwIjoxNzY2Mjg0NzA0LCJpc3MiOiJodHRwczovL2F1dGhlbnRpY2F0aW9uLmN1cnNvci5zaCIsInNjb3BlIjoib3BlbmlkIHByb2ZpbGUgZW1haWwgb2ZmbGluZV9hY2Nlc3MiLCJhdWQiOiJodHRwczovL2N1cnNvci5jb20iLCJ0eXBlIjoic2Vzc2lvbiJ9.sX9bHpU257Qxk7ej1F7b0FMq2M18sWbwjJMtPsjKDEc",
+      "cursorAuth/refreshToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhdXRoMHx1c2VyXzAxSzg0V0YxUDFZOVhKSzE3TkpUQ1o4MzdLIiwidGltZSI6IjE3NjExMDA3MDQiLCJyYW5kb21uZXNzIjoiNGI0OWMxYzYtYmUwNS00NjI5IiwiZXhwIjoxNzY2Mjg0NzA0LCJpc3MiOiJodHRwczovL2F1dGhlbnRpY2F0aW9uLmN1cnNvci5zaCIsInNjb3BlIjoib3BlbmlkIHByb2ZpbGUgZW1haWwgb2ZmbGluZV9hY2Nlc3MiLCJhdWQiOiJodHRwczovL2N1cnNvci5jb20iLCJ0eXBlIjoic2Vzc2lvbiJ9.sX9bHpU257Qxk7ej1F7b0FMq2M18sWbwjJMtPsjKDEc",
+      "WorkosCursorSessionToken": "user_01K84WF1P1Y9XJK17NJTCZ837K::eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhdXRoMHx1c2VyXzAxSzg0V0YxUDFZOVhKSzE3TkpUQ1o4MzdLIiwidGltZSI6IjE3NjExMDA2OTgiLCJyYW5kb21uZXNzIjoiYjE4ODA2OWItYjVlNy00MzNkIiwiZXhwIjoxNzY2Mjg0Njk4LCJpc3MiOiJodHRwczovL2F1dGhlbnRpY2F0aW9uLmN1cnNvci5zaCIsInNjb3BlIjoib3BlbmlkIHByb2ZpbGUgZW1haWwgb2ZmbGluZV9hY2Nlc3MiLCJhdWQiOiJodHRwczovL2N1cnNvci5jb20iLCJ0eXBlIjoid2ViIn0.ywaXgiXHTsEWJq6OSRbwIKaGiusOYsbs45oXlJoPgQ0"
+    },
+    "register_time": "2025-10-24 16:19:27",
+    "registerTimeStamp": 0,
+    "machine_info": {
+      "telemetry.machineId": "",
+      "telemetry.macMachineId": "",
+      "telemetry.devDeviceId": "",
+      "telemetry.sqmId": "",
+      "system.machineGuid": ""
+    },
+    "modelUsage": {
+      "used": 0,
+      "total": 100
+    },
+    "system_type": "windows",
+    "daysRemainingOnTrial": 3,
+    "membershipType": "free_trial",
+    "trialEligible": false,
+    "tokenValidity": true,
+    "subscriptionUpdatedAt": 1761652904,
+    "subscriptionStatus": "trialing",
+    "trialDaysRemaining": 0,
+    "subscription_status": "未知",
+    "status": "Token获取成功",
+    "user_id": "user_01K84WF1P1Y9XJK17NJTCZ837K",
+    "WorkosCursorSessionToken": "user_01K84WF1P1Y9XJK17NJTCZ837K::eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhdXRoMHx1c2VyXzAxSzg0V0YxUDFZOVhKSzE3TkpUQ1o4MzdLIiwidGltZSI6IjE3NjExMDA2OTgiLCJyYW5kb21uZXNzIjoiYjE4ODA2OWItYjVlNy00MzNkIiwiZXhwIjoxNzY2Mjg0Njk4LCJpc3MiOiJodHRwczovL2F1dGhlbnRpY2F0aW9uLmN1cnNvci5zaCIsInNjb3BlIjoib3BlbmlkIHByb2ZpbGUgZW1haWwgb2ZmbGluZV9hY2Nlc3MiLCJhdWQiOiJodHRwczovL2N1cnNvci5jb20iLCJ0eXBlIjoid2ViIn0.ywaXgiXHTsEWJq6OSRbwIKaGiusOYsbs45oXlJoPgQ0",
+    "token_type": "session",
+    "domain": "ddyzt.icu",
+    "full_name": "User Default",
+    "modelUsageData": {
+      "aggregations": [
+        {
+          "modelIntent": "claude-4.5-sonnet",
+          "inputTokens": "5592",
+          "outputTokens": "98365",
+          "cacheWriteTokens": "784875",
+          "cacheReadTokens": "19730883",
+          "totalCents": 1035.479715
+        },
+        {
+          "modelIntent": "claude-4.5-sonnet-thinking"
+        }
+      ],
+      "totalInputTokens": "5592",
+      "totalOutputTokens": "98365",
+      "totalCacheWriteTokens": "784875",
+      "totalCacheReadTokens": "19730883",
+      "totalCostCents": 1035.479715,
+      "startOfMonth": "2025-10-24T08:19:20.000Z",
+      "usedModels": [
+        {
+          "name": "claude-4.5-sonnet",
+          "modelName": "claude-4.5-sonnet",
+          "inputTokens": 5592,
+          "outputTokens": 98365,
+          "costCents": 1035.479715,
+          "costInCents": 1035.479715,
+          "costUSD": 10.35479715,
+          "numRequests": 5,
+          "cacheWriteTokens": 784875,
+          "cacheReadTokens": 19730883
+        }
+      ],
+      "totalUsedModels": 1,
+      "totalCostUSD": 10.35479715
+    },
+    "individualMembershipType": "free_trial",
+    "subscription_type": "Trial",
+    "subscriptionData": {
+      "membershipType": "free_trial",
+      "paymentId": "cus_THQo5xBwlLcnsN",
+      "daysRemainingOnTrial": 3,
+      "subscriptionStatus": "trialing",
+      "verifiedStudent": false,
+      "trialEligible": false,
+      "trialLengthDays": 7,
+      "isOnStudentPlan": false,
+      "isOnBillableAuto": false,
+      "customerBalance": 0,
+      "trialWasCancelled": false,
+      "isTeamMember": false,
+      "teamMembershipType": null,
+      "individualMembershipType": "free_trial"
+    },
+    "usage_summary": {
+      "billingCycleStart": "2025-10-24T08:19:20.000Z",
+      "billingCycleEnd": "2025-11-24T08:19:20.000Z",
+      "membershipType": "free_trial",
+      "limitType": "user",
+      "isUnlimited": false,
+      "individualUsage": {
+        "plan": {
+          "enabled": true,
+          "used": 1000,
+          "limit": 1000,
+          "remaining": 0,
+          "breakdown": {
+            "included": 1000,
+            "bonus": 35,
+            "total": 1035
+          }
+        },
+        "onDemand": {
+          "enabled": false,
+          "used": 0,
+          "limit": null,
+          "remaining": null
+        }
+      },
+      "teamUsage": {}
+    },
+    "billingCycleStart": "2025-10-24T08:19:20.000Z",
+    "billingCycleEnd": "2025-11-24T08:19:20.000Z",
+    "user_profile": {
+      "authId": "auth0|user_01K84WF1P1Y9XJK17NJTCZ837K",
+      "userId": 299437480,
+      "email": "vglk51682@ddyzt.icu",
+      "workosId": "user_01K84WF1P1Y9XJK17NJTCZ837K",
+      "createdAt": "2025-10-22T02:38:18.578Z",
+      "isEnterpriseUser": false
+    },
+    "workosId": "user_01K84WF1P1Y9XJK17NJTCZ837K",
+    "remark": "0",
+    "gpt4_usage": 0,
+    "claude_usage": 0,
+    "total_usage": 0,
+    "last_refreshed": "2025-10-29T00:51:49.051Z",
+    "refresh_status": "success",
+    "refresh_error": null
+  },
+  {
+    "email": "wfyd836277@5552.online",
+    "password": "aS8$d*!%a75M",
+    "auth_info": {
+      "cursorAuth/cachedSignUpType": "Auth_0",
+      "cursorAuth/cachedEmail": "wfyd836277@5552.online",
+      "cursorAuth/accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhdXRoMHx1c2VyXzAxSzg3OTI5RDdUMEEySjVIMzFIOU1YQk44IiwidGltZSI6IjE3NjE2MDUwMjMiLCJyYW5kb21uZXNzIjoiOWZiZWY4ZWEtYjQ4My00YmY5IiwiZXhwIjoxNzY2Nzg5MDIzLCJpc3MiOiJodHRwczovL2F1dGhlbnRpY2F0aW9uLmN1cnNvci5zaCIsInNjb3BlIjoib3BlbmlkIHByb2ZpbGUgZW1haWwgb2ZmbGluZV9hY2Nlc3MiLCJhdWQiOiJodHRwczovL2N1cnNvci5jb20iLCJ0eXBlIjoic2Vzc2lvbiJ9.VnoWE5cG0D-e042_gmR7kTGOlKZY7ipHSjumKUXD4eI",
+      "cursorAuth/refreshToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhdXRoMHx1c2VyXzAxSzg3OTI5RDdUMEEySjVIMzFIOU1YQk44IiwidGltZSI6IjE3NjE2MDUwMjMiLCJyYW5kb21uZXNzIjoiOWZiZWY4ZWEtYjQ4My00YmY5IiwiZXhwIjoxNzY2Nzg5MDIzLCJpc3MiOiJodHRwczovL2F1dGhlbnRpY2F0aW9uLmN1cnNvci5zaCIsInNjb3BlIjoib3BlbmlkIHByb2ZpbGUgZW1haWwgb2ZmbGluZV9hY2Nlc3MiLCJhdWQiOiJodHRwczovL2N1cnNvci5jb20iLCJ0eXBlIjoic2Vzc2lvbiJ9.VnoWE5cG0D-e042_gmR7kTGOlKZY7ipHSjumKUXD4eI",
+      "WorkosCursorSessionToken": "user_01K87929D7T0A2J5H31H9MXBN8%3A%3AeyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhdXRoMHx1c2VyXzAxSzg3OTI5RDdUMEEySjVIMzFIOU1YQk44IiwidGltZSI6IjE3NjExODA5OTEiLCJyYW5kb21uZXNzIjoiODc0ZDc2ZTQtMDc3Zi00NzQ3IiwiZXhwIjoxNzY2MzY0OTkxLCJpc3MiOiJodHRwczovL2F1dGhlbnRpY2F0aW9uLmN1cnNvci5zaCIsInNjb3BlIjoib3BlbmlkIHByb2ZpbGUgZW1haWwgb2ZmbGluZV9hY2Nlc3MiLCJhdWQiOiJodHRwczovL2N1cnNvci5jb20iLCJ0eXBlIjoid2ViIn0.sN7DQ8onbX9Touu4xoCs1F5SqwR2F34VbYkEN85vBW4"
+    },
+    "register_time": "2025-10-28 06:44:47",
+    "registerTimeStamp": 0,
+    "machine_info": {
+      "telemetry.machineId": "",
+      "telemetry.macMachineId": "",
+      "telemetry.devDeviceId": "",
+      "telemetry.sqmId": "",
+      "system.machineGuid": ""
+    },
+    "modelUsage": {
+      "used": 0,
+      "total": 100
+    },
+    "system_type": "windows",
+    "daysRemainingOnTrial": 6,
+    "membershipType": "free_trial",
+    "trialEligible": false,
+    "tokenValidity": true,
+    "subscriptionUpdatedAt": 1761652904,
+    "subscriptionStatus": "trialing",
+    "trialDaysRemaining": 0,
+    "subscription_status": "active",
+    "status": "Token获取成功",
+    "user_id": "user_01K87929D7T0A2J5H31H9MXBN8",
+    "WorkosCursorSessionToken": "user_01K87929D7T0A2J5H31H9MXBN8%3A%3AeyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhdXRoMHx1c2VyXzAxSzg3OTI5RDdUMEEySjVIMzFIOU1YQk44IiwidGltZSI6IjE3NjExODA5OTEiLCJyYW5kb21uZXNzIjoiODc0ZDc2ZTQtMDc3Zi00NzQ3IiwiZXhwIjoxNzY2MzY0OTkxLCJpc3MiOiJodHRwczovL2F1dGhlbnRpY2F0aW9uLmN1cnNvci5zaCIsInNjb3BlIjoib3BlbmlkIHByb2ZpbGUgZW1haWwgb2ZmbGluZV9hY2Nlc3MiLCJhdWQiOiJodHRwczovL2N1cnNvci5jb20iLCJ0eXBlIjoid2ViIn0.sN7DQ8onbX9Touu4xoCs1F5SqwR2F34VbYkEN85vBW4",
+    "token_type": "session",
+    "domain": "5552.online",
+    "full_name": "User Default",
+    "_is_registration_refresh": true,
+    "individualMembershipType": "free_trial",
+    "subscription_type": "Trial",
+    "subscriptionData": {
+      "membershipType": "free_trial",
+      "paymentId": "cus_TJcOwcZO6mIqOR",
+      "daysRemainingOnTrial": 7,
+      "subscriptionStatus": "trialing",
+      "verifiedStudent": false,
+      "trialEligible": false,
+      "trialLengthDays": 7,
+      "isOnStudentPlan": false,
+      "isOnBillableAuto": false,
+      "customerBalance": 0,
+      "trialWasCancelled": false,
+      "isTeamMember": false,
+      "teamMembershipType": null,
+      "individualMembershipType": "free_trial"
+    },
+    "modelUsageData": {
+      "aggregations": [],
+      "totalInputTokens": "0",
+      "totalOutputTokens": "0",
+      "totalCacheWriteTokens": "0",
+      "totalCacheReadTokens": "0",
+      "totalCostCents": 0,
+      "startOfMonth": "2025-10-27T22:44:38.000Z",
+      "usedModels": [],
+      "totalUsedModels": 0,
+      "totalCostUSD": 0
+    },
+    "usage_summary": {
+      "billingCycleStart": "2025-10-27T22:44:38.000Z",
+      "billingCycleEnd": "2025-11-27T22:44:38.000Z",
+      "membershipType": "free_trial",
+      "limitType": "user",
+      "isUnlimited": false,
+      "individualUsage": {
+        "plan": {
+          "enabled": true,
+          "used": 0,
+          "limit": 1000,
+          "remaining": 1000,
+          "breakdown": {
+            "included": 0,
+            "bonus": 0,
+            "total": 0
+          }
+        },
+        "onDemand": {
+          "enabled": false,
+          "used": 0,
+          "limit": null,
+          "remaining": null
+        }
+      },
+      "teamUsage": {}
+    },
+    "billingCycleStart": "2025-10-27T22:44:38.000Z",
+    "billingCycleEnd": "2025-11-27T22:44:38.000Z",
+    "user_profile": {
+      "authId": "auth0|user_01K87929D7T0A2J5H31H9MXBN8",
+      "userId": 299882681,
+      "email": "wfyd836277@5552.online",
+      "workosId": "user_01K87929D7T0A2J5H31H9MXBN8",
+      "createdAt": "2025-10-23T00:56:31.498Z",
+      "isEnterpriseUser": false
+    },
+    "workosId": "user_01K87929D7T0A2J5H31H9MXBN8",
+    "membership_type": "pro",
+    "trial_days": 0,
+    "usage_data": {
+      "aggregations": [],
+      "totalInputTokens": "0",
+      "totalOutputTokens": "0",
+      "totalCacheWriteTokens": "0",
+      "totalCacheReadTokens": "0",
+      "totalCostCents": 0,
+      "startOfMonth": "2025-10-23T00:56:31.503Z",
+      "usedModels": [],
+      "totalUsedModels": 0,
+      "totalCostUSD": 0
+    },
+    "subscription_data": {},
+    "total_cost": 0,
+    "used_models": [],
+    "data_source": "local",
+    "gpt4_usage": 0,
+    "claude_usage": 0,
+    "total_usage": 0,
+    "last_refreshed": "2025-10-29T00:51:49.756Z",
+    "refresh_status": "success",
+    "refresh_error": null
+  },
+  {
+    "email": "ddgc6905@gully.asia",
+    "password": "zY7*K$aGojvF",
+    "auth_info": {
+      "cursorAuth/cachedSignUpType": "Auth_0",
+      "cursorAuth/cachedEmail": "ddgc6905@gully.asia",
+      "cursorAuth/accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhdXRoMHx1c2VyXzAxSzg0VzZRNUNIV1ZGTllBWVRHUUVOTjVNIiwidGltZSI6IjE3NjExMDA0MjIiLCJyYW5kb21uZXNzIjoiNWZlYmQzMDItMGQzMi00MWU1IiwiZXhwIjoxNzY2Mjg0NDIyLCJpc3MiOiJodHRwczovL2F1dGhlbnRpY2F0aW9uLmN1cnNvci5zaCIsInNjb3BlIjoib3BlbmlkIHByb2ZpbGUgZW1haWwgb2ZmbGluZV9hY2Nlc3MiLCJhdWQiOiJodHRwczovL2N1cnNvci5jb20iLCJ0eXBlIjoic2Vzc2lvbiJ9.iQd4USEGSOstWmQuiBATTkWFhHX5oPjoL2lUzbm_j8k",
+      "cursorAuth/refreshToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhdXRoMHx1c2VyXzAxSzg0VzZRNUNIV1ZGTllBWVRHUUVOTjVNIiwidGltZSI6IjE3NjExMDA0MjIiLCJyYW5kb21uZXNzIjoiNWZlYmQzMDItMGQzMi00MWU1IiwiZXhwIjoxNzY2Mjg0NDIyLCJpc3MiOiJodHRwczovL2F1dGhlbnRpY2F0aW9uLmN1cnNvci5zaCIsInNjb3BlIjoib3BlbmlkIHByb2ZpbGUgZW1haWwgb2ZmbGluZV9hY2Nlc3MiLCJhdWQiOiJodHRwczovL2N1cnNvci5jb20iLCJ0eXBlIjoic2Vzc2lvbiJ9.iQd4USEGSOstWmQuiBATTkWFhHX5oPjoL2lUzbm_j8k",
+      "WorkosCursorSessionToken": "user_01K84W6Q5CHWVFNYAYTGQENN5M::eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhdXRoMHx1c2VyXzAxSzg0VzZRNUNIV1ZGTllBWVRHUUVOTjVNIiwidGltZSI6IjE3NjExMDA0MTQiLCJyYW5kb21uZXNzIjoiNTkyYjYzOGEtN2FmNC00ZWZlIiwiZXhwIjoxNzY2Mjg0NDE0LCJpc3MiOiJodHRwczovL2F1dGhlbnRpY2F0aW9uLmN1cnNvci5zaCIsInNjb3BlIjoib3BlbmlkIHByb2ZpbGUgZW1haWwgb2ZmbGluZV9hY2Nlc3MiLCJhdWQiOiJodHRwczovL2N1cnNvci5jb20iLCJ0eXBlIjoid2ViIn0.StOQ1OIqFx4EzSR--7y4Cd6Pwnvte_qx8Guxp21iAvU"
+    },
+    "register_time": "2025-10-24 16:18:33",
+    "registerTimeStamp": 0,
+    "membershipType": "free_trial",
+    "individualMembershipType": "free_trial",
+    "trialDaysRemaining": 0,
+    "daysRemainingOnTrial": 3,
+    "gpt4_usage": 0,
+    "claude_usage": 0,
+    "total_usage": 0,
+    "last_refreshed": "2025-10-29T00:51:51.322Z",
+    "refresh_status": "success",
+    "refresh_error": null
+  }
+]

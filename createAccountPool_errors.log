@@ -1,0 +1,9 @@
+{
+  "timestamp": "2025-10-28T23:49:15.594Z",
+  "cdk": "DAYPRO-0701-6FB0-116A",
+  "cdkType": "DAYPRO",
+  "maxAccounts": 5,
+  "error": "Failed to get account pool: Unknown column 'au.uuid' in 'field list'",
+  "stack": "Error: Failed to get account pool: Unknown column 'au.uuid' in 'field list'\n    at AccountPoolEngine.getAccountPool (D:\\测试版本\\cursor-infinity-N1-6.1\\本地服务器\\cursor-infinity-server\\src\\engines\\accountPoolEngine.js:512:13)\n    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)\n    at async AccountPoolEngine.createAccountPool (D:\\测试版本\\cursor-infinity-N1-6.1\\本地服务器\\cursor-infinity-server\\src\\engines\\accountPoolEngine.js:349:24)\n    at async D:\\测试版本\\cursor-infinity-N1-6.1\\本地服务器\\cursor-infinity-server\\src\\routes\\activate.js:235:35"
+}
+

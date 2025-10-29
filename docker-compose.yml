@@ -1,0 +1,139 @@
+# ===================================================================
+# Cursor Infinity Server - Docker Compose 配置
+# 一键启动：Node.js + MySQL + Redis
+# ===================================================================
+
+version: '3.8'
+
+services:
+  # ===================================================================
+  # Node.js 应用服务
+  # ===================================================================
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: cursor-infinity-server
+    restart: unless-stopped
+    ports:
+      - "8080:8080"   # HTTP API端口
+      - "9000:9000"   # 管理后台端口
+    environment:
+      # Node环境
+      NODE_ENV: production
+      
+      # 服务器端口
+      PORT_HTTP: 8080
+      PORT_HTTPS: 9000
+      
+      # MySQL配置
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_USER: cursor_user
+      DB_PASSWORD: cursor_pass_2024
+      DB_NAME: cursor_infinity
+      
+      # Redis配置
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      REDIS_PASSWORD: redis_pass_2024
+      
+      # 时区
+      TZ: Asia/Shanghai
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - ./logs:/app/logs
+      - ./账号池.json:/app/账号池.json
+      - app-data:/app/data
+    networks:
+      - cursor-network
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://localhost:8080/health', (r) => {process.exit(r.statusCode === 200 ? 0 : 1)})"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # ===================================================================
+  # MySQL 8.0 数据库
+  # ===================================================================
+  mysql:
+    image: mysql:8.0
+    container_name: cursor-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root_pass_2024
+      MYSQL_DATABASE: cursor_infinity
+      MYSQL_USER: cursor_user
+      MYSQL_PASSWORD: cursor_pass_2024
+      TZ: Asia/Shanghai
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./database/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+      - ./database/migrations:/docker-entrypoint-initdb.d/migrations:ro
+    command: >
+      --character-set-server=utf8mb4
+      --collation-server=utf8mb4_unicode_ci
+      --default-authentication-plugin=mysql_native_password
+      --max_connections=200
+      --innodb-buffer-pool-size=256M
+    networks:
+      - cursor-network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-proot_pass_2024"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  # ===================================================================
+  # Redis 7.0 缓存
+  # ===================================================================
+  redis:
+    image: redis:7-alpine
+    container_name: cursor-redis
+    restart: unless-stopped
+    command: >
+      redis-server
+      --requirepass redis_pass_2024
+      --maxmemory 256mb
+      --maxmemory-policy allkeys-lru
+      --appendonly yes
+      --appendfsync everysec
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    networks:
+      - cursor-network
+    healthcheck:
+      test: ["CMD", "redis-cli", "--raw", "incr", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+
+# ===================================================================
+# 数据卷（持久化存储）
+# ===================================================================
+volumes:
+  mysql-data:
+    driver: local
+  redis-data:
+    driver: local
+  app-data:
+    driver: local
+
+# ===================================================================
+# 网络配置
+# ===================================================================
+networks:
+  cursor-network:
+    driver: bridge
+

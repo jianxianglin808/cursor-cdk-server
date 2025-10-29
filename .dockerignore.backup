@@ -1,0 +1,52 @@
+# ===================================================================
+# 旧的 .dockerignore 文件（已被正确版本替换）
+# 此文件仅作为备份保存
+# ===================================================================
+
+# Docker ignore file for Cursor Infinity Server
+
+# Node modules
+node_modules/
+npm-debug.log*
+
+# 测试文件
+tests/
+*.test.js
+coverage/
+
+# 开发工具
+.git/
+.gitignore
+README.md
+*.md
+
+# 日志文件
+logs/
+*.log
+
+# 临时文件
+.tmp/
+.cache/
+
+# IDE文件
+.vscode/
+.idea/
+
+# 环境文件
+.env
+.env.local
+.env.development
+
+# Docker文件
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# 脚本文件
+scripts/
+deploy-local.sh
+
+# 数据库文件
+database/
+*.sql
+
