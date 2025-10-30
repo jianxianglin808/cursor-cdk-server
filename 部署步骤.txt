@@ -1,0 +1,40 @@
+【Railway 部署步骤】
+
+1. 在终端中运行以下命令：
+
+   cd "D:\备份\Gitub  仓库\nity-server-main"
+   railway login
+
+2. 浏览器会自动打开，登录您的 Railway 账号
+
+3. 登录成功后，回到终端，运行：
+
+   railway link
+
+4. 选择您的项目：nity-server-production
+
+5. 部署修复：
+
+   railway up
+
+6. 等待部署完成（约2-3分钟）
+
+7. 测试修复：
+
+   访问: https://nity-server-production.up.railway.app/admin/
+   密码: 199411.lin
+   点击"账号池"菜单，应该能看到账号列表了！
+
+============================================
+
+或者，您也可以手动上传修改的文件：
+
+1. 打开 https://railway.app/dashboard
+2. 找到您的项目 nity-server-production
+3. 进入项目设置
+4. 找到 "Deployments" 标签
+5. 点击 "Redeploy" 按钮
+
+修改的文件位置：
+- src/routes/admin.js （已修复数据库字段名称问题）
+

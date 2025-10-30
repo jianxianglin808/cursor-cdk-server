@@ -1,0 +1,125 @@
+{
+  "total": 10,
+  "passed": 0,
+  "failed": 10,
+  "tests": [
+    {
+      "name": "activate",
+      "success": false,
+      "error": {
+        "data": {
+          "encrypted": "egzHPwq34TN0AH6tpe5S70mLdtSaAR1crKH8mIulSdLokDzbi2BFPmic8pfaePmznVH4NyZBuKSQaAHDYV4qYMvLJ0wJHmPFxU9lVYjS+f0eTkSeXZnJyt3M73bt6AKaAN+0ZKynsneq0u7C53y6QzpJ4wgt8WKw8Qev0Kxd4JfAdjH5nDdWPGA/YxwJBmHOWSgs8GhjVjuS/FIbf+2UNwA+mEj9tGtZ6v2ofdWnBLw=",
+          "iv": "jigT1+OWAU9kYS82rKopQg==",
+          "nonce": "5e3683dc6518fcca793e3debc4d819f9",
+          "sign": "7fab295e8f6942756a7bd1a9f69083a7d0730fc54f38afae30507232a2526524",
+          "timestamp": 1761779583927
+        },
+        "message": "激活成功",
+        "status": "success"
+      }
+    },
+    {
+      "name": "get_auth",
+      "success": false,
+      "error": {
+        "code": 400,
+        "success": false,
+        "error": "Missing URL parameters",
+        "required": "action=(model|beat)&t=timestamp"
+      }
+    },
+    {
+      "name": "get_points",
+      "success": false,
+      "error": {
+        "code": 200,
+        "status": "success",
+        "message": "获取成功",
+        "data": {
+          "encrypted": "AKtY3t6x1CXYZGqkvRNtnjJnUGo0hgCy/ZHfAZsCxKiRLR7dHhScbGYPJs2schvyRLY4CZq2ysn2iYTd6JEihZA3Gpbngcp+jDGJSsZz8qYpkCGmGYdj6L1tWeHuV1aTKeAkE3HjIKj5KYh2cnUt5r1KPAFhQPHVOkem6zVmnAgGLfHb96ZhzoMxtrKQROTyFJHpvT4F6TWV/hX7w/i/TaiWOo5xUEq4CEYmuRpyutDqRiUNNc31NGI6xd8zenT2",
+          "iv": "TPm0Yn07cunntDom1933VQ==",
+          "nonce": "0cfd007e569b9a4e0b46cdc9d79cfdc0",
+          "sign": "424c8b3e3499eec362b78284c319e4d31d82fc82438e474af6296f3cfa4ff2ee",
+          "timestamp": 1761779585077
+        }
+      }
+    },
+    {
+      "name": "get_settings",
+      "success": false,
+      "error": {
+        "success": false,
+        "code": 401,
+        "error": "Invalid signature",
+        "message": "Signature mismatch",
+        "endpoint": "get_settings"
+      }
+    },
+    {
+      "name": "get_max_config",
+      "success": false,
+      "error": {
+        "success": false,
+        "code": 401,
+        "error": "Invalid signature",
+        "message": "Signature mismatch",
+        "endpoint": "get_max_config"
+      }
+    },
+    {
+      "name": "refresh_auth",
+      "success": false,
+      "error": {
+        "success": false,
+        "code": 401,
+        "error": "Invalid signature",
+        "message": "Cannot read properties of undefined (reading 'length')",
+        "endpoint": "refresh_auth"
+      }
+    },
+    {
+      "name": "toggle_magic_free_mode",
+      "success": false,
+      "error": {
+        "success": false,
+        "code": 401,
+        "error": "Invalid signature",
+        "message": "Signature mismatch",
+        "endpoint": "toggle_magic_free_mode"
+      }
+    },
+    {
+      "name": "unbind_device",
+      "success": false,
+      "error": {
+        "success": false,
+        "code": 401,
+        "error": "Invalid signature",
+        "message": "Signature mismatch",
+        "endpoint": "unbind_device"
+      }
+    },
+    {
+      "name": "get_code",
+      "success": false,
+      "error": {
+        "success": false,
+        "code": 401,
+        "error": "Invalid signature",
+        "message": "Signature mismatch",
+        "endpoint": "get_code"
+      }
+    },
+    {
+      "name": "get_restore_code",
+      "success": false,
+      "error": {
+        "success": false,
+        "code": 401,
+        "error": "Invalid signature",
+        "message": "Signature mismatch",
+        "endpoint": "get_restore_code"
+      }
+    }
+  ]
+}

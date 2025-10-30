@@ -1,0 +1,104 @@
+{
+  "total": 8,
+  "passed": 0,
+  "failed": 8,
+  "tests": [
+    {
+      "name": "activate",
+      "success": false,
+      "data": {
+        "success": false,
+        "error": "Account pool creation failed",
+        "details": "Failed to get account pool: Unknown column 'ap.cdk_type' in 'field list'",
+        "nonce": "c62413bab536255ddc37d168bdd9c5ad",
+        "timestamp": 1761780349928
+      }
+    },
+    {
+      "name": "get_points",
+      "success": false,
+      "data": {
+        "success": false,
+        "error": "CDK not activated",
+        "message": "请先激活CDK后再查询积分",
+        "cdk": "DAYPRO-FC30-5A10-5488",
+        "nonce": "7f3bc682a4964076ba855dae9387f7d0",
+        "timestamp": 1761780350496
+      }
+    },
+    {
+      "name": "get_settings",
+      "success": false,
+      "data": {
+        "active_account_pool": "cursor_accounts",
+        "buy_url": "https://pay.ldxp.cn/shop/HS67LQ6L",
+        "cdk_expiration_prompt": "激活码已过期，请购买激活码1",
+        "common_problem": "<h3>常见问题</h3><p>请访问官网查看详细帮助文档</p>",
+        "common_problem_status": 1,
+        "download_url": "https://wwhc.lanzoue.com/b013908sab",
+        "latest_version": "",
+        "magic_free_limit_enabled": 0,
+        "maintenance_mode": 0,
+        "maintenance_msg": "🔔新版本调试用，如果你碰巧看到了，请等几秒后重新尝试！",
+        "operation_mode": "1",
+        "refresh_interval": 1,
+        "update_msg": "发现新版本可用！\n点击立即更新下载最新版本，享受更好的体验。",
+        "yearly_pool_enabled": 0,
+        "nonce": "58466da50ea9bcd05910539dbbdf2a05",
+        "timestamp": 1761780351076
+      }
+    },
+    {
+      "name": "get_max_config",
+      "success": false,
+      "error": {
+        "code": 200,
+        "data": {
+          "encrypted": "DOYGW/bD4XAYAUxH1352sdsGij+AIks1F5c9OYaUDWnU6TuHwxzdg5gp6Txfml9hiB83OAkVFngcTkIxD4u0z3Wzh2GSVL0b4BUdZx/wKnIhpTz6vPRPsi5PTwZB1W/UwCm5xcvaTsqbtyDIQ21hBrz2P3llesTj1zRKvsKvgyqJCPbUZlSyvs/YA7Bgw3dfTk5vYaSk6NiGedGE3nnacg==",
+          "iv": "0gTYL0hUxjNWbx+KuSvaxQ==",
+          "nonce": "8adb205c758d84e36f8bb249e030bd73",
+          "sign": "b779c3bcf76960835b72810e36d988323a0120c9178f9c5f1e179e8d5e2d6693",
+          "timestamp": 1761780351644
+        },
+        "message": "获取成功",
+        "status": "success"
+      }
+    },
+    {
+      "name": "refresh_auth",
+      "success": false,
+      "data": {
+        "status": "error",
+        "message": "请先激活CDK",
+        "nonce": "220e59316a95de32592e2d49c4227163",
+        "timestamp": 1761780352212
+      }
+    },
+    {
+      "name": "toggle_magic_free_mode",
+      "success": false,
+      "error": {
+        "status": "error",
+        "message": "请先激活CDK"
+      }
+    },
+    {
+      "name": "unbind_device",
+      "success": false,
+      "error": {
+        "success": false,
+        "error": "CDK not found",
+        "message": "CDK不存在或已过期"
+      }
+    },
+    {
+      "name": "get_code",
+      "success": false,
+      "error": {
+        "code": 401,
+        "message": "CDK not activated",
+        "success": false
+      }
+    }
+  ]
+}

@@ -1040,7 +1040,7 @@ router.post('/api/account-pool', authMiddleware, async (req, res) => {
         // 使用 INSERT ... ON DUPLICATE KEY UPDATE 保存或更新账号
         await connection.execute(`
           INSERT INTO account_usage (
-            email,
+            account_email,
             account_type,
             individual_membership_type,
             trial_days_remaining,
@@ -1051,7 +1051,7 @@ router.post('/api/account-pool', authMiddleware, async (req, res) => {
             last_refresh_time,
             refresh_status,
             refresh_error,
-            password,
+            account_password,
             register_time,
             register_timestamp,
             auth_info
@@ -1067,7 +1067,7 @@ router.post('/api/account-pool', authMiddleware, async (req, res) => {
             last_refresh_time = VALUES(last_refresh_time),
             refresh_status = VALUES(refresh_status),
             refresh_error = VALUES(refresh_error),
-            password = VALUES(password),
+            account_password = VALUES(account_password),
             register_time = VALUES(register_time),
             register_timestamp = VALUES(register_timestamp),
             auth_info = VALUES(auth_info)

@@ -1,0 +1,74 @@
+{
+  "testTime": "2025-10-29T23:39:32.102Z",
+  "server": "https://nity-server-production.up.railway.app",
+  "cdk": "DAYPRO-FC30-5A10-5488",
+  "beforeSwitch": {
+    "model": {
+      "callCount": 3,
+      "tokenConsistent": true,
+      "uuidConsistent": true,
+      "userConsistent": true,
+      "checksumConsistent": true,
+      "forwardedConsistent": false,
+      "sampleData": {
+        "checksum": "RLK0sVSmd95de3f870cb5f6727700f7bbe2d4412dd9f4dcf32961c0bd5c663544150baa8/e3007cf72f0e44a1818ffb824cff17ce21ae0e15ea153b541712fd45106e4010",
+        "forwarded": "9f5e6901-0000-4000-8295c528-36dcfcb62361",
+        "nonce": "33d20bddf3570d0681b8f892c1937f4e",
+        "timestamp": 1761781173571,
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhdXRoMHx1c2VyXzAxSzg0VlpIUUhWTU1CTTU0SEs5MFRUMzk1IiwidGltZSI6IjE3NjE2MDQ3NjUiLCJyYW5kb21uZXNzIjoiNjY4YmJkNzMtYzI5NS00OWVmIiwiZXhwIjoxNzY2Nzg4NzY1LCJpc3MiOiJodHRwczovL2F1dGhlbnRpY2F0aW9uLmN1cnNvci5zaCIsInNjb3BlIjoib3BlbmlkIHByb2ZpbGUgZW1haWwgb2ZmbGluZV9hY2Nlc3MiLCJhdWQiOiJodHRwczovL2N1cnNvci5jb20iLCJ0eXBlIjoic2Vzc2lvbiJ9.-jbDhpAdQWflffKReIWOYlm75dH3PBZLJz9S-CG8Bvo",
+        "user": "0|user_01K84VZHQHVMMBM54HK90TT395",
+        "uuid": "9ace2d34-7d7c-4150-af69-ac1132abc2f3"
+      }
+    },
+    "beat": {
+      "callCount": 3,
+      "tokenConsistent": true,
+      "uuidConsistent": true,
+      "userConsistent": true,
+      "checksumConsistent": true,
+      "forwardedConsistent": false,
+      "sampleData": {
+        "checksum": "RLK0sVSmd95de3f870cb5f6727700f7bbe2d4412dd9f4dcf32961c0bd5c663544150baa8/e3007cf72f0e44a1818ffb824cff17ce21ae0e15ea153b541712fd45106e4010",
+        "forwarded": "a2b16901-0000-4000-899b4037-cd432c4ad5d3",
+        "nonce": "7ceaeafbe7eee1f1c6772755e8b86778",
+        "timestamp": 1761781175311,
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhdXRoMHx1c2VyXzAxSzg0VlpIUUhWTU1CTTU0SEs5MFRUMzk1IiwidGltZSI6IjE3NjE2MDQ3NjUiLCJyYW5kb21uZXNzIjoiNjY4YmJkNzMtYzI5NS00OWVmIiwiZXhwIjoxNzY2Nzg4NzY1LCJpc3MiOiJodHRwczovL2F1dGhlbnRpY2F0aW9uLmN1cnNvci5zaCIsInNjb3BlIjoib3BlbmlkIHByb2ZpbGUgZW1haWwgb2ZmbGluZV9hY2Nlc3MiLCJhdWQiOiJodHRwczovL2N1cnNvci5jb20iLCJ0eXBlIjoic2Vzc2lvbiJ9.-jbDhpAdQWflffKReIWOYlm75dH3PBZLJz9S-CG8Bvo",
+        "user": "0|user_01K84VZHQHVMMBM54HK90TT395",
+        "uuid": "9ace2d34-7d7c-4150-af69-ac1132abc2f3"
+      }
+    }
+  },
+  "afterSwitch": {
+    "model": {
+      "checksum": "RLK0sVSm841abb59c09af298c640803fcc6627476f52e0eacdd80933367aae22977d675a/5e37cda997a3214185afa635259cc9e61dac7a77b8fabe13a0768382fd0513d4",
+      "forwarded": "ebef6901-0000-4000-8cc82f3e-4bd385285f16",
+      "nonce": "4541514491d7f9bd6a9bad926530ed50",
+      "timestamp": 1761781181162,
+      "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhdXRoMHx1c2VyXzAxSzgyUlcwMzNGMEhTNEFSWlRFV0s4NlBCIiwidGltZSI6IjE3NjEwODk2MTIiLCJyYW5kb21uZXNzIjoiZTQzYjRhNzktZjcwYS00ZWM0IiwiZXhwIjoxNzY2MjczNjEyLCJpc3MiOiJodHRwczovL2F1dGhlbnRpY2F0aW9uLmN1cnNvci5zaCIsInNjb3BlIjoib3BlbmlkIHByb2ZpbGUgZW1haWwgb2ZmbGluZV9hY2Nlc3MiLCJhdWQiOiJodHRwczovL2N1cnNvci5jb20iLCJ0eXBlIjoic2Vzc2lvbiJ9.lALUbwzsoUI9qCd3UEtPxFivKcAH6yBYmP2KoREoyyg",
+      "user": "0|user_01K82RW033F0HS4ARZTEWK86PB",
+      "uuid": "70aae2ac-b18f-4355-bc2c-1a81b99c58d6"
+    },
+    "beat": {
+      "checksum": "RLK0sVSm841abb59c09af298c640803fcc6627476f52e0eacdd80933367aae22977d675a/5e37cda997a3214185afa635259cc9e61dac7a77b8fabe13a0768382fd0513d4",
+      "forwarded": "3b806901-0000-4000-82f14fb3-24fe408910cd",
+      "nonce": "2f8cb5db141d7de959c8e0789d5c444c",
+      "timestamp": 1761781181745,
+      "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhdXRoMHx1c2VyXzAxSzgyUlcwMzNGMEhTNEFSWlRFV0s4NlBCIiwidGltZSI6IjE3NjEwODk2MTIiLCJyYW5kb21uZXNzIjoiZTQzYjRhNzktZjcwYS00ZWM0IiwiZXhwIjoxNzY2MjczNjEyLCJpc3MiOiJodHRwczovL2F1dGhlbnRpY2F0aW9uLmN1cnNvci5zaCIsInNjb3BlIjoib3BlbmlkIHByb2ZpbGUgZW1haWwgb2ZmbGluZV9hY2Nlc3MiLCJhdWQiOiJodHRwczovL2N1cnNvci5jb20iLCJ0eXBlIjoic2Vzc2lvbiJ9.lALUbwzsoUI9qCd3UEtPxFivKcAH6yBYmP2KoREoyyg",
+      "user": "0|user_01K82RW033F0HS4ARZTEWK86PB",
+      "uuid": "70aae2ac-b18f-4355-bc2c-1a81b99c58d6"
+    }
+  },
+  "consistency": {
+    "modelBeatMatch": true,
+    "afterSwitchChanged": {
+      "token": true,
+      "uuid": true,
+      "user": true,
+      "checksum": true
+    }
+  },
+  "summary": {
+    "allTestsPass": true,
+    "timestamp": 1761781181703
+  }
+}

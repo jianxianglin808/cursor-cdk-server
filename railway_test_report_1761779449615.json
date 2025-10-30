@@ -1,0 +1,120 @@
+{
+  "total": 10,
+  "passed": 0,
+  "failed": 10,
+  "tests": [
+    {
+      "name": "activate",
+      "success": false,
+      "error": {
+        "success": false,
+        "code": 401,
+        "error": "Invalid signature",
+        "message": "Missing signature parameter",
+        "endpoint": "activate"
+      }
+    },
+    {
+      "name": "get_auth",
+      "success": false,
+      "error": {
+        "code": 400,
+        "success": false,
+        "error": "Missing required parameters",
+        "required": [
+          "cdk",
+          "timestamp",
+          "sign"
+        ]
+      }
+    },
+    {
+      "name": "get_points",
+      "success": false,
+      "error": {
+        "success": false,
+        "code": 401,
+        "error": "Invalid signature",
+        "message": "Missing signature parameter",
+        "endpoint": "get_points"
+      }
+    },
+    {
+      "name": "get_settings",
+      "success": false,
+      "error": {
+        "success": false,
+        "code": 401,
+        "error": "Invalid signature",
+        "message": "Missing signature parameter",
+        "endpoint": "get_settings"
+      }
+    },
+    {
+      "name": "get_max_config",
+      "success": false,
+      "error": {
+        "success": false,
+        "code": 401,
+        "error": "Invalid signature",
+        "message": "Missing signature parameter",
+        "endpoint": "get_max_config"
+      }
+    },
+    {
+      "name": "refresh_auth",
+      "success": false,
+      "error": {
+        "success": false,
+        "code": 401,
+        "error": "Invalid signature",
+        "message": "Missing signature parameter",
+        "endpoint": "refresh_auth"
+      }
+    },
+    {
+      "name": "toggle_magic_free_mode",
+      "success": false,
+      "error": {
+        "success": false,
+        "code": 401,
+        "error": "Invalid signature",
+        "message": "Missing signature parameter",
+        "endpoint": "toggle_magic_free_mode"
+      }
+    },
+    {
+      "name": "unbind_device",
+      "success": false,
+      "error": {
+        "success": false,
+        "code": 401,
+        "error": "Invalid signature",
+        "message": "Missing signature parameter",
+        "endpoint": "unbind_device"
+      }
+    },
+    {
+      "name": "get_code",
+      "success": false,
+      "error": {
+        "success": false,
+        "code": 401,
+        "error": "Invalid signature",
+        "message": "Missing signature parameter",
+        "endpoint": "get_code"
+      }
+    },
+    {
+      "name": "get_restore_code",
+      "success": false,
+      "error": {
+        "success": false,
+        "code": 401,
+        "error": "Invalid signature",
+        "message": "Missing signature parameter",
+        "endpoint": "get_restore_code"
+      }
+    }
+  ]
+}

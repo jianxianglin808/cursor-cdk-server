@@ -1,0 +1,57 @@
+{
+  "total": 10,
+  "passed": 0,
+  "failed": 10,
+  "tests": [
+    {
+      "name": "activate",
+      "success": false,
+      "error": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot POST /activate</pre>\n</body>\n</html>\n"
+    },
+    {
+      "name": "get_auth",
+      "success": false,
+      "error": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot POST /get_auth</pre>\n</body>\n</html>\n"
+    },
+    {
+      "name": "get_points",
+      "success": false,
+      "error": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot POST /get_points</pre>\n</body>\n</html>\n"
+    },
+    {
+      "name": "get_settings",
+      "success": false,
+      "error": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot POST /get_settings</pre>\n</body>\n</html>\n"
+    },
+    {
+      "name": "get_max_config",
+      "success": false,
+      "error": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot POST /get_max_config</pre>\n</body>\n</html>\n"
+    },
+    {
+      "name": "refresh_auth",
+      "success": false,
+      "error": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot POST /refresh_auth</pre>\n</body>\n</html>\n"
+    },
+    {
+      "name": "toggle_magic_free_mode",
+      "success": false,
+      "error": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot POST /toggle_magic_free_mode</pre>\n</body>\n</html>\n"
+    },
+    {
+      "name": "unbind_device",
+      "success": false,
+      "error": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot POST /unbind_device</pre>\n</body>\n</html>\n"
+    },
+    {
+      "name": "get_code",
+      "success": false,
+      "error": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot POST /get_code</pre>\n</body>\n</html>\n"
+    },
+    {
+      "name": "get_restore_code",
+      "success": false,
+      "error": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot POST /get_restore_code</pre>\n</body>\n</html>\n"
+    }
+  ]
+}
