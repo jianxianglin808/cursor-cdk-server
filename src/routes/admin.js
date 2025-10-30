@@ -690,7 +690,7 @@ router.post('/api/refresh-accounts', authMiddleware, async (req, res) => {
             last_refresh_time = ?,
             refresh_status = 'success',
             refresh_error = NULL
-          WHERE email = ?
+          WHERE account_email = ?
         `, [
           account.membershipType || 'unknown',
           account.individualMembershipType || '',
@@ -731,7 +731,7 @@ router.post('/api/refresh-accounts', authMiddleware, async (req, res) => {
               last_refresh_time = ?,
               refresh_status = 'failed',
               refresh_error = ?
-            WHERE email = ?
+            WHERE account_email = ?
           `, [new Date(), error.message, account.email]);
         } catch (updateError) {
           console.error(`更新失败状态失败 ${account.email}:`, updateError.message);
@@ -868,7 +868,7 @@ router.post('/api/refresh-tokens', authMiddleware, async (req, res) => {
               refresh_status = 'success',
               refresh_error = NULL,
               last_refresh_time = ?
-            WHERE email = ?
+            WHERE account_email = ?
           `, [JSON.stringify(authInfo), new Date(), account.email]);
           
           successCount++;
